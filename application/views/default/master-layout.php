@@ -5,10 +5,10 @@
 <!DOCTYPE html>
 <html lang="vi">
     <head>
-        <title><?= $_page_title; ?></title>
+        <title><?= settings('site_name'); ?></title>
         <meta http-equiv="Content-Type" content="Text/html; charset=utf-8" />
         <meta name="robots" content="noindex" />
-        <meta name="description" content="<?= $_page_description; ?>" />
+        <meta name="description" content="<?= settings('site_description'); ?>" />
         <meta name="keywords" content="cashbook, kakeibou" />
         <meta name="copyright" content="© NVB" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>

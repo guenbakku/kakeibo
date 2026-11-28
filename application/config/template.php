@@ -74,10 +74,7 @@ $template['default'] = [
     'parser' => 'parser',
     'parser_method' => 'parse',
     'parse_template' => false,
-    'default_args' => [
-        '_page_title' => $_ENV['PAGE_TITLE'] ?? 'Kakeibo',
-        '_page_description' => $_ENV['PAGE_DESCRIPTION'] ?? 'Keep track of household accounts with your family members',
-    ],
+    'default_args' => [],
 ];
 
 // -----
