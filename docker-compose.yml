@@ -3,9 +3,9 @@ services:
     build: ./.docker/php
     image: php8.2-apache:kakeibo
     volumes:
-      - ./.docker/php/php.ini:/usr/local/etc/php/php.ini:cached
-      - ./.docker/php/000-default.conf:/etc/apache2/sites-enabled/000-default.conf:cached
-      - ./:/var/www/html:delegated
+      - ./.docker/php/php.ini:/usr/local/etc/php/php.ini
+      - ./.docker/php/000-default.conf:/etc/apache2/sites-enabled/000-default.conf
+      - ./:/var/www/html
     depends_on:
       - mysql
     ports:
