@@ -2,9 +2,6 @@
 
 defined('BASEPATH') or exit('No direct script access allowed');
 
-// Set default timezone
-date_default_timezone_set(isset($_SERVER['CI_TIMEZONE']) ? $_SERVER['CI_TIMEZONE'] : 'Asia/Ho_Chi_Minh');
-
 /*
 |--------------------------------------------------------------------------
 | Base Site URL
