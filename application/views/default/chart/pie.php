@@ -124,7 +124,7 @@
 
                 const centerText = {
                     id: 'centerText',
-                    afterDraw: function(chart) {
+                    afterDatasetsDraw: function(chart) {
                         const ctx = chart.ctx;
                         const center = chart.getDatasetMeta(0).data[0];
                         if (!center) return;
@@ -195,6 +195,7 @@
                                 display: false
                             },
                             tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.95)',
                                 callbacks: {
                                     label: function(context) {
                                         return context.label + ': ' + context.raw.toLocaleString();

@@ -91,6 +91,7 @@
                             labels: { color: '#c8c8c8' }
                         },
                         tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.95)',
                             callbacks: {
                                 label: function(context) {
                                     return context.dataset.label + ': ' + context.raw.toLocaleString();
