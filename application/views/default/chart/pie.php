@@ -71,7 +71,6 @@
                 padding: 4px;
                 border: 0;
                 background: transparent;
-                color: #c8c8c8;
                 cursor: pointer;
             }
             #chart-legend button .legend-amount {
@@ -106,6 +105,7 @@
         <script type="text/javascript">
             (function(){
                 const chartData = <?= json_encode($list); ?>;
+                const primaryColor = '#c8c8c8';
                 const chartColors = [
                     '#2DD4BF', '#FB7185', '#60A5FA', '#FBBF24', '#A78BFA',
                     '#34D399', '#F472B6', '#38BDF8', '#F87171', '#A3E635',
@@ -132,7 +132,7 @@
                         ctx.save();
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
-                        ctx.fillStyle = '#c8c8c8';
+                        ctx.fillStyle = primaryColor;
                         ctx.font = 'bold 14px Arial';
                         ctx.fillText('Tổng', center.x, center.y - 12);
                         ctx.font = '12px Arial';

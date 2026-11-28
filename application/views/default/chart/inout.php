@@ -19,6 +19,7 @@
         (function(){
             const chartData = <?= json_encode($list); ?>;
             const dateFormatType = <?= json_encode($dateFormatType); ?>;
+            const primaryColor = '#c8c8c8';
 
             new Chart(document.querySelector('#chartdiv canvas').getContext('2d'), {
                 data: {
@@ -62,9 +63,10 @@
                     scales: {
                         x: {
                             stacked: false,
+                            border: { color: primaryColor },
                             grid: { display: false },
                             ticks: {
-                                color: '#c8c8c8',
+                                color: primaryColor,
                                 callback: function(value) {
                                     const label = this.getLabelForValue(value);
                                     switch (dateFormatType) {
@@ -88,7 +90,7 @@
                         legend: {
                             position: 'bottom',
                             align: 'middle',
-                            labels: { color: '#c8c8c8' }
+                            labels: { color: primaryColor }
                         },
                         tooltip: {
                             backgroundColor: 'rgba(0, 0, 0, 0.95)',
