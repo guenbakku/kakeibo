@@ -11,6 +11,9 @@ class Settings
         $this->storage = [
             'version' => '3.4.0',
             'currency' => $_ENV['CURRENCY'] ?? 'VND',
+            'site_name' => $_ENV['SITE_NAME'] ?? 'Kakeibo',
+            'site_description' => $_ENV['SITE_DESCRIPTION'] ?? 'Keep track of household accounts with your family members',
+
             'err_bad_request' => 'Yêu cầu không hợp lệ',
             'err_not_found' => 'Không tìm thấy dữ liệu',
             'err_login_info_invalid' => 'Username hoặc password không đúng',
