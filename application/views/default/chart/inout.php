@@ -92,9 +92,12 @@
                         },
                         tooltip: {
                             backgroundColor: 'rgba(0, 0, 0, 0.95)',
+                            bodyFont: { family: 'monospace' },
                             callbacks: {
                                 label: function(context) {
-                                    return context.dataset.label + ': ' + context.raw.toLocaleString();
+                                    const label = context.dataset.label.padEnd(4);
+                                    const value = context.raw.toLocaleString().padStart(15);
+                                    return ` ${label}${value}`;
                                 }
                             }
                         }

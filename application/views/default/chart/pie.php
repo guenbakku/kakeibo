@@ -198,7 +198,7 @@
                                 backgroundColor: 'rgba(0, 0, 0, 0.95)',
                                 callbacks: {
                                     label: function(context) {
-                                        return context.label + ': ' + context.raw.toLocaleString();
+                                        return ` ${context.label}: ${context.raw.toLocaleString()}`;
                                     }
                                 }
                             }
