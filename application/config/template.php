@@ -75,8 +75,8 @@ $template['default'] = [
     'parser_method' => 'parse',
     'parse_template' => false,
     'default_args' => [
-        '_page_title' => 'BH Cash Book (VND)',
-        '_page_description' => 'BH Cash Book (VND)',
+        '_page_title' => $_ENV['PAGE_TITLE'] ?? 'Kakeibo',
+        '_page_description' => $_ENV['PAGE_DESCRIPTION'] ?? 'Keep track of household accounts with your family members',
     ],
 ];
 
