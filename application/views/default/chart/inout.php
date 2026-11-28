@@ -2,153 +2,110 @@
 <?= $this->template->get_view('elements/timeline/header', ['date_element' => 'header_ym']); ?>
 
 <div class="container">
+    <div id="chartdiv" class="well"><canvas></canvas></div>
 
-    <!-- Styles -->
     <style>
         #chartdiv {
             width: 100%;
-            height: 300px;
-            margin-bottom: 20px;
+            min-height: 300px;
         }
     </style>
 
     <!-- Resources -->
-    <script type="text/javascript" src="<?= asset_url('upload/amcharts/amcharts.js'); ?>"></script>
-    <script type="text/javascript" src="<?= asset_url('upload/amcharts/themes/black.js'); ?>"></script>
-    <script type="text/javascript" src="<?= asset_url('upload/amcharts/serial.js'); ?>"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
 
     <!-- Chart code -->
     <script type="text/javascript">
         (function(){
-            var chartData = <?= json_encode($list); ?>;
-            var dateFormat = genDateFormat(chartData);
+            const chartData = <?= json_encode($list); ?>;
+            const dateFormatType = <?= json_encode($dateFormatType); ?>;
+            const primaryColor = '#c8c8c8';
 
-            var chart = AmCharts.makeChart("chartdiv", {
-                "fontFamily": "Arial",
-                "type": "serial",
-                "theme": "black",
-                "legend": {
-                    "useGraphSettings": true,
-                    "valueWidth": 60,
-                    "align": "left",
+            new Chart(document.querySelector('#chartdiv canvas').getContext('2d'), {
+                data: {
+                    labels: chartData.map(function(item) { return item.transaction_date; }),
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Tổng',
+                            data: chartData.map(function(item) { return parseFloat(item.tong) || 0; }),
+                            borderColor: '#F8FAFC',
+                            backgroundColor: '#F8FAFC',
+                            borderWidth: 3,
+                            pointRadius: 0,
+                            tension: 0.1
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Thu',
+                            data: chartData.map(function(item) { return parseFloat(item.thu) || 0; }),
+                            backgroundColor: '#2DD4BF',
+                            grouped: false,
+                            borderWidth: 0
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Chi',
+                            data: chartData.map(function(item) { return parseFloat(item.chi) || 0; }),
+                            backgroundColor: '#FB7185',
+                            grouped: false,
+                            borderWidth: 0
+                        }
+                    ]
                 },
-                "dataProvider": chartData,
-                "synchronizeGrid":true,
-                "valueAxes": [{
-                    "id":"v1",
-                    "axisColor": "#333",
-                    "labelsEnabled": false,
-                    "inside": true,
-                    "axisThickness": 1,
-                    "gridThickness": 0,
-                    "axisAlpha": 1,
-                    "position": "left",
-                }],
-                "graphs": [
-                    {
-                        "valueAxis": "v1",
-                        "type": "column",
-                        "clustered": false,
-                        "lineColor": "#2DD4BF",
-                        "dashLength": 0,
-                        "lineThickness": 1,
-                        "bullet": false,
-                        "bulletBorderThickness": 1,
-                        "hideBulletsCount": 30,
-                        "title": "Thu",
-                        "valueField": "thu",
-                        "fillAlphas": 1,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
                     },
-                    {
-                        "valueAxis": "v1",
-                        "type": "column",
-                        "clustered": false,
-                        "lineColor": "#FB7185",
-                        "dashLength": 0,
-                        "lineThickness": 1,
-                        "bullet": false,
-                        "bulletBorderThickness": 1,
-                        "hideBulletsCount": 30,
-                        "title": "Chi",
-                        "valueField": "chi",
-                        "fillAlphas": 1,
+                    scales: {
+                        x: {
+                            stacked: false,
+                            border: { color: primaryColor },
+                            grid: { display: false },
+                            ticks: {
+                                color: primaryColor,
+                                callback: function(value) {
+                                    const label = this.getLabelForValue(value);
+                                    switch (dateFormatType) {
+                                        case 'ym':
+                                            return label.slice(8, 10);
+                                        case 'y':
+                                            return label.slice(5, 7);
+                                        default:
+                                            return label.slice(0, 4);
+                                    }
+                                }
+                            }
+                        },
+                        y: {
+                            display: false,
+                            beginAtZero: true,
+
+                        }
                     },
-                    {
-                        "valueAxis": "v1",
-                        "lineColor": "#F8FAFC",
-                        "dashLength": 0,
-                        "lineThickness": 3,
-                        "bullet": false,
-                        "bulletBorderThickness": 1,
-                        "hideBulletsCount": 30,
-                        "title": "Tổng",
-                        "valueField": "tong",
-                        "fillAlphas": 0,
-                    },
-                ],
-                "chartScrollbar": {},
-                "chartCursor": {
-                    "cursorPosition": "mouse",
-                    "bulletsEnabled": true,
-                    "categoryBalloonDateFormat": dateFormat.categoryBalloonDateFormat,
-                },
-                "categoryField": 'transaction_date',
-                "dataDateFormat": dateFormat.dataDateFormat,
-                "categoryAxis": {
-                    "parseDates": true,
-                    "minPeriod": dateFormat.minPeriod,
-                    "axisColor": "#333",
-                    "axisAlpha": 1,
-                    "gridThickness": 0,
-                    "minorGridEnabled": true
-                },
-                "export": {
-                    "enabled": false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            align: 'middle',
+                            labels: { color: primaryColor }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.95)',
+                            bodyFont: { family: 'monospace' },
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label.padEnd(4);
+                                    const value = context.raw.toLocaleString().padStart(15);
+                                    return ` ${label}${value}`;
+                                }
+                            }
+                        }
+                    }
                 }
             });
-
-            chart.addListener("dataUpdated", zoomChart);
-            chart.addListener("init", zoomChart);
-            zoomChart();
-
-
-            // Generate setting for dataDateFormat and categoryAxis.minPeriod
-            function genDateFormat(chartData) {
-                if (chartData.length == 0 || typeof(chartData[0]['transaction_date']) === 'undefined') {
-                    return false;
-                }
-
-                var testDate = chartData[0]['transaction_date'];
-                switch (true) {
-                    case new RegExp(/^\d{4}$/).test(testDate):
-                        return {
-                            dataDateFormat: 'YYYY',
-                            categoryBalloonDateFormat: 'YYYY',
-                            minPeriod: 'YYYY',
-                        };
-                    case new RegExp(/^\d{4}\-\d{2}$/).test(testDate):
-                        return {
-                            dataDateFormat: 'YYYY-MM',
-                            categoryBalloonDateFormat: 'YYYY-MM',
-                            minPeriod: 'MM',
-                        };
-                    case new RegExp(/^\d{4}\-\d{2}\-\d{2}$/).test(testDate):
-                        return {
-                            dataDateFormat: 'YYYY-MM-DD',
-                            categoryBalloonDateFormat: 'YYYY-MM-DD',
-                            minPeriod: 'DD',
-                        };
-                }
-            }
-
-            function zoomChart(){
-                chart.zoomToIndexes(chart.dataProvider.length - chart.dataProvider.length, chart.dataProvider.length - 1);
-            }
         })();
-
     </script>
-
-    <!-- HTML -->
-    <div id="chartdiv"></div>
-
 </div>

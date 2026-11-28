@@ -39,78 +39,175 @@
     <?php if (count(array_filter($list, function ($item) {
         return $item['total'] > 0;
     }))) { ?>
-        <!-- Styles -->
+        <div id="chart-box" class="well">
+            <div id="pie-chart-area"><canvas></canvas></div>
+            <div id="chart-legend"></div>
+        </div>
+
         <style>
             #chart-box {
                 width: 100%;
-                height: 400px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
             }
-            #legend-box {
+            #pie-chart-area {
+                width: 320px;
+                max-width: 100%;
+                height: 320px;
+                flex: none;
+            }
+            #chart-legend {
                 width: 100%;
-                margin-bottom: 20px;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0px 28px;
+            }
+            #chart-legend button {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                width: 100%;
+                padding: 4px;
+                border: 0;
+                background: transparent;
+                cursor: pointer;
+            }
+            #chart-legend button .legend-amount {
+                margin-left: auto;
+                white-space: nowrap;
+            }
+            #chart-legend button.is-hidden {
+                opacity: 0.45;
+                text-decoration: line-through;
+            }
+            @media (min-width: 768px) {
+                #chart-legend {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+            @media (min-width: 1200px) {
+                #chart-legend {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+            }
+            @media (min-width: 1600px) {
+                #chart-legend {
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                }
             }
         </style>
 
         <!-- Resources -->
-        <script type="text/javascript" src="<?= asset_url('upload/amcharts/amcharts.js'); ?>"></script>
-        <script type="text/javascript" src="<?= asset_url('upload/amcharts/themes/black.js'); ?>"></script>
-        <script type="text/javascript" src="<?= asset_url('upload/amcharts/pie.js'); ?>"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
 
         <!-- Chart code -->
         <script type="text/javascript">
-            function sum(data) {
-                var sum = 0;
-                $.each(data, function(i, item){
-                    sum += parseFloat(item.total) || 0;
-                });
-                return sum;
-            }
-
             (function(){
-                var chartData = <?= json_encode($list); ?>;
-                var chartConfig = {
-                    "fontFamily": "Arial",
-                    "type": "pie",
-                    "theme": "black",
-                    "startDuration": 0,
-                    "labelsEnabled": false,
-                    "marginLeft": 10,
-                    "marginRight": 10,
-                    "autoMargins": false,
-                    "pullOutRadius": 0,
-                    "legend": {
-                        "divId": "legend-box",
-                        "position":"bottom",
-                        "autoMargins":false,
-                    },
-                    "dataProvider": chartData,
-                    "valueField": "total",
-                    "titleField": "category_name",
-                    "innerRadius": "35%",
-                    "balloon":{
-                        "fixedPosition": false,
-                    },
-                    "export": {
-                        "enabled": false
-                    },
-                    "allLabels": [{
-                        "text": "Tổng",
-                        "align": "center",
-                        "bold": true,
-                        "y": 180
-                    }, {
-                        "text": sum(chartData).toLocaleString(),
-                        "align": "center",
-                        "bold": false,
-                        "y": 200
-                    }],
+                const chartData = <?= json_encode($list); ?>;
+                const primaryColor = '#c8c8c8';
+                const chartColors = [
+                    '#2DD4BF', '#FB7185', '#60A5FA', '#FBBF24', '#A78BFA',
+                    '#34D399', '#F472B6', '#38BDF8', '#F87171', '#A3E635',
+                    '#E63737', '#27C6CE', '#F46152', '#2EC7E0', '#F18B74',
+                    '#37BEE6', '#CE5627', '#52BFF4', '#E0712E', '#74BDF1',
+                    '#E68937', '#2778CE', '#F4AD52', '#2E74E0', '#F1C674',
+                    '#376CE6', '#CEA327', '#5274F4', '#E0C32E', '#7482F1',
+                    '#272BCE', '#3B2EE0', '#5437E6', '#7C52F4', '#A074F1',
+                    '#7127CE', '#8E2EE0', '#A637E6', '#5DCE27', '#C752F4',
+                    '#DA74F1', '#4FE637', '#BF27CE', '#E02EDF', '#74F17A',
+                    '#E637D5', '#27CE3F', '#F452D5', '#2EE058', '#F174CE'
+                ];
+                const total = chartData.reduce(function(sum, item) {
+                    return sum + (parseFloat(item.total) || 0);
+                }, 0);
+
+                const centerText = {
+                    id: 'centerText',
+                    afterDatasetsDraw: function(chart) {
+                        const ctx = chart.ctx;
+                        const center = chart.getDatasetMeta(0).data[0];
+                        if (!center) return;
+
+                        ctx.save();
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillStyle = primaryColor;
+                        ctx.font = 'bold 14px Arial';
+                        ctx.fillText('Tổng', center.x, center.y - 12);
+                        ctx.font = '12px Arial';
+                        ctx.fillText(total.toLocaleString(), center.x, center.y + 12);
+                        ctx.restore();
+                    }
                 };
-                var chart = AmCharts.makeChart( "chart-box", chartConfig);
+
+                const htmlLegend = {
+                    id: 'htmlLegend',
+                    afterUpdate: function(chart) {
+                        const legend = document.getElementById('chart-legend');
+                        legend.replaceChildren();
+
+                        chart.data.labels.forEach(function(label, index) {
+                            const button = document.createElement('button');
+                            const color = document.createElement('span');
+                            const text = document.createElement('span');
+                            const amount = document.createElement('span');
+                            const isVisible = chart.getDataVisibility(index);
+
+                            button.type = 'button';
+                            button.className = isVisible ? '' : 'is-hidden';
+                            button.setAttribute('aria-pressed', String(isVisible));
+                            color.style.cssText = 'width: 10px; height: 10px; border-radius: 50%; background-color: '
+                                + chart.data.datasets[0].backgroundColor[index];
+                            text.textContent = label;
+                            amount.className = 'legend-amount';
+                            amount.textContent = chart.data.datasets[0].data[index].toLocaleString();
+                            button.appendChild(color);
+                            button.appendChild(text);
+                            button.appendChild(amount);
+                            button.addEventListener('click', function() {
+                                chart.toggleDataVisibility(index);
+                                chart.update();
+                            });
+                            legend.appendChild(button);
+                        });
+                    }
+                };
+
+                new Chart(document.querySelector('#pie-chart-area canvas').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: chartData.map(function(item) { return item.category_name; }),
+                        datasets: [{
+                            data: chartData.map(function(item) { return parseFloat(item.total) || 0; }),
+                            backgroundColor: chartColors,
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '35%',
+                        layout: { padding: 10 },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.95)',
+                                callbacks: {
+                                    label: function(context) {
+                                        return ` ${context.label}: ${context.raw.toLocaleString()}`;
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    plugins: [centerText, htmlLegend]
+                });
             })();
         </script>
-
-        <div id="chart-box"></div>
-        <div id="legend-box"></div>
     <?php } else { ?>
         <div class="panel panel-default">
             <div class="panel-body">
