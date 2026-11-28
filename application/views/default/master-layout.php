@@ -2,9 +2,8 @@
     exit('No direct script access allowed');
 } ?>
 
-<!-- Mobile first -->
-<!DOCTYPE html PUBLIC "-//WAPFORUM//DTD XHTML Mobile 1.0//EN" "http://www.wapforum.org/DTD/xhtml-mobile10.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="vi">
+<!DOCTYPE html>
+<html lang="vi">
     <head>
         <title><?= $_page_title; ?></title>
         <meta http-equiv="Content-Type" content="Text/html; charset=utf-8" />
