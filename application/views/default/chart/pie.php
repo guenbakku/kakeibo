@@ -36,9 +36,7 @@
         </form>
     </div>
 
-    <?php if (count(array_filter($list, function ($item) {
-        return $item['total'] > 0;
-    }))) { ?>
+    <?php if (count(array_filter($list, fn ($item) => $item['total'] > 0))): ?>
         <div id="chart-box" class="well">
             <div id="pie-chart-area"><canvas></canvas></div>
             <div id="chart-legend"></div>
@@ -208,11 +206,11 @@
                 });
             })();
         </script>
-    <?php } else { ?>
+    <?php else: ?>
         <div class="panel panel-default">
             <div class="panel-body">
                 <?= settings('err_not_found'); ?>
             </div>
         </div>
-    <?php } ?>
+    <?php endif; ?>
 </div>

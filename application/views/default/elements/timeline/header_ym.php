@@ -1,28 +1,29 @@
-<?php if (in_array($dateFormatType, ['ym', 'y'])) { ?>
-<div class="btn-group">
-    <a class="btn btn-primary btn-sm" href="<?= $url['dateChange']['prev']; ?>">
-        <span class="glyphicon glyphicon-triangle-left"></span>
-    </a>
-    <a class="btn btn-default btn-sm disabled">
-        <?= $date; ?>
-    </a>
-    <a class="btn btn-primary btn-sm" href="<?= $url['dateChange']['next']; ?>">
-        <span class="glyphicon glyphicon-triangle-right"></span>
-    </a>
-</div>
-<?php } else { ?>
-<div class="btn-group">
-    <a class="btn btn-primary btn-sm disabled" href="<?= $url['dateChange']['prev']; ?>">
-        <span class="glyphicon glyphicon-triangle-left"></span>
-    </a>
-    <a class="btn btn-default btn-sm disabled">
-        ----
-    </a>
-    <a class="btn btn-primary btn-sm disabled" href="<?= $url['dateChange']['next']; ?>">
-        <span class="glyphicon glyphicon-triangle-right"></span>
-    </a>
-</div>
-<?php } ?>
+<?php if (in_array($dateFormatType, ['ym', 'y'])): ?>
+    <div class="btn-group">
+        <a class="btn btn-primary btn-sm" href="<?= $url['dateChange']['prev']; ?>">
+            <span class="glyphicon glyphicon-triangle-left"></span>
+        </a>
+        <a class="btn btn-default btn-sm disabled">
+            <?= $date; ?>
+        </a>
+        <a class="btn btn-primary btn-sm" href="<?= $url['dateChange']['next']; ?>">
+            <span class="glyphicon glyphicon-triangle-right"></span>
+        </a>
+    </div>
+<?php else: ?>
+    <div class="btn-group">
+        <a class="btn btn-primary btn-sm disabled" href="<?= $url['dateChange']['prev']; ?>">
+            <span class="glyphicon glyphicon-triangle-left"></span>
+        </a>
+        <a class="btn btn-default btn-sm disabled">
+            ----
+        </a>
+        <a class="btn btn-primary btn-sm disabled" href="<?= $url['dateChange']['next']; ?>">
+            <span class="glyphicon glyphicon-triangle-right"></span>
+        </a>
+    </div>
+<?php endif; ?>
+
 <a class="btn btn-primary btn-sm pull-right" data-toggle="modal" data-target="#date-selection">
     <span class="glyphicon glyphicon-calendar"></span>
 </a>

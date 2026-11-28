@@ -32,7 +32,7 @@
     </div>
 
     <?php // Chỉ hiện bảng Chi thực tế/Dự định nếu có setting "Dự định chi tháng này"?>
-    <?php if ($liquidOutgoStatus['month']['estimated'] > 0) { ?>
+    <?php if ($liquidOutgoStatus['month']['estimated'] > 0): ?>
     <div class="panel panel-default">
         <div class="panel-heading">
             <strong>Số tiền có thể chi</strong><br>
@@ -57,7 +57,7 @@
             </tr>
         </table>
     </div>
-    <?php } ?>
+    <?php endif; ?>
 
     <?= $this->template->get_view('home/home_month_sum', ['month_sum' => $month_sum]); ?>
     <?= $this->template->get_view('home/home_remaining', ['remaining' => $remaining]); ?>
