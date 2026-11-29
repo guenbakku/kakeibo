@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['email_must_be_array'] = 'Phương thức xác thực email phải được truyền qua một mảng.';
 $lang['email_invalid_address'] = 'Địa chỉ email hợp lệ (ví dụ: name@example.com): %s';
 $lang['email_attachment_missing'] = 'Không thể xác định (Vị trí) các tập tin đính kèm: %s';

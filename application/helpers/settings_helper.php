@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 if (!function_exists('settings')) {
     function settings(string $path, ?string $default = null)
     {

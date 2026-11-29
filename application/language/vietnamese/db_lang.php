@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['db_invalid_connection_str'] = 'Không thể xác định các giá trị bạn chỉnh trên Cơ Sở Dữ Liệu.';
 $lang['db_unable_to_connect'] = 'Không thể kết nối tới Cơ Sở Dữ Liệu (Kiểm tra cấu hình).';
 $lang['db_unable_to_select'] = 'Không thể chọn Cơ Sở Dữ Liệu: %s';

@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 if (!function_exists('currency')) {
     function currency($num, bool $plus_sign = true)
     {

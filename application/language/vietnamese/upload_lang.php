@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['upload_userfile_not_set'] = 'Không thể tìm thấy biến được gọi userfile.';
 $lang['upload_file_exceeds_limit'] = 'Các tập tin tải lên vượt quá kích thước giới hạn ở cấu hình PHP.';
 $lang['upload_file_exceeds_form_limit'] = 'Các tập tin tải lên vượt quá kích thước cho phép của FORM.';

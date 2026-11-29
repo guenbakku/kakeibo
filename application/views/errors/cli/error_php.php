@@ -1,5 +1,3 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-
 A PHP Error was encountered
 
 Severity:    <?= $severity, "\n"; ?>

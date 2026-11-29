@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 if (!function_exists('day_of_week')) {
     /**
      * Tính thứ của một ngày cụ thể.

@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 class App_model extends CI_Model
 {
     // Tên column cần lấy dữ liệu để tạo tag HTML Select

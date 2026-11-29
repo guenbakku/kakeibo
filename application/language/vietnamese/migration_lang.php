@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['migration_none_found'] = 'Di chuyển không được tìm thấy.';
 $lang['migration_not_found'] = 'Di chuyển không được tìm thấy với phiên bản: %s.';
 $lang['migration_sequence_gap'] = 'Có một khoảng trống gần với di chuyển phiên bản: %s.';

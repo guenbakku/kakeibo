@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 class User_model extends App_Model
 {
     protected $select_tag_columns = ['id', 'fullname'];

@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['imglib_source_image_required'] = 'Bạn phải chọn một ảnh nguồn trong tùy chọn.';
 $lang['imglib_gd_required'] = 'Không thể thiếu thư viện ảnh GD cho chức năng này .';
 $lang['imglib_gd_required_for_props'] = 'Máy chủ phải hỗ trợ thư viện ảnh GD để xác định các thuộc tính của hình ảnh.';

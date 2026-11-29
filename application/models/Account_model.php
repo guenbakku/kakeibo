@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 class Account_model extends App_Model
 {
     // ID của Account Tiền mặt
