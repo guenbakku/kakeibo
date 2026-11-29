@@ -1,7 +1,3 @@
-<?php
-defined('BASEPATH') or exit('No direct script access allowed');
-?>
-
 <script type="text/javascript">
     $(function(){
         $('.navigation').navigation({'defaultIndex':0});

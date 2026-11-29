@@ -1,5 +1,3 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-
 An uncaught Exception was encountered
 
 Type:        <?= get_class($exception), "\n"; ?>

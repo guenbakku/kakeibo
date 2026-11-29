@@ -9,8 +9,6 @@
  *
  * @see http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['form_validation_required'] = 'Trường {field} là bắt buộc.';
 $lang['form_validation_isset'] = 'Trường {field} phải có một giá trị.';
 $lang['form_validation_valid_email'] = 'Trường {field} phải chứa một địa chỉ Email hợp lệ.';

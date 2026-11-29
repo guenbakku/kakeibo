@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['cal_su'] = 'Chủ nhật';
 $lang['cal_mo'] = 'Thứ 2';
 $lang['cal_tu'] = 'Thứ 3';

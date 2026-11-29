@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 /*
 |--------------------------------------------------------------------------
 | Base Site URL
@@ -365,7 +363,7 @@ $config['cache_query_string'] = false;
 $config['sess_driver'] = 'files';
 $config['sess_cookie_name'] = 'bhcb_session';
 $config['sess_expiration'] = 0;
-$config['sess_save_path'] = FCPATH.'application/session';
+$config['sess_save_path'] = APPPATH.'session';
 $config['sess_match_ip'] = false;
 $config['sess_time_to_update'] = 300;
 $config['sess_regenerate_destroy'] = false;

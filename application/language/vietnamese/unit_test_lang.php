@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['ut_test_name'] = 'Tên bài kiểm tra';
 $lang['ut_test_datatype'] = 'Kiểm tra kiểu dữ liệu';
 $lang['ut_res_datatype'] = 'Dự kiến kiểu dữ liệu';

@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 if (!function_exists('array_gen_key')) {
     /**
      * Trả về array mới có index là giá trị của một column cụ thể có trong array.

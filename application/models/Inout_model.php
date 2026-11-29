@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 class Inout_model extends App_Model
 {
     // Mốc đánh dấu ID kết thúc của category fix

@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 class Inout extends MY_Controller
 {
     public function add(string $type)

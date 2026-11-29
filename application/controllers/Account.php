@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 class Account extends MY_Controller
 {
     protected $ctrl_base_url = 'setting';

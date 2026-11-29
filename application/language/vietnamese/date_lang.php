@@ -9,8 +9,6 @@
  *
  * @see    http://codeigniter.com
  */
-defined('BASEPATH') or exit('No direct script access allowed');
-
 $lang['date_year'] = 'Năm';
 $lang['date_years'] = 'Năm';
 $lang['date_month'] = 'Tháng';

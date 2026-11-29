@@ -1,7 +1,5 @@
 <?php
 
-defined('BASEPATH') or exit('No direct script access allowed');
-
 class Monthly_budget_model extends App_model
 {
     public function get_table(): string

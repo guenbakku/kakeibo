@@ -1,7 +1,3 @@
-<?php
-defined('BASEPATH') or exit('No direct script access allowed');
-?>
-
 <footer class="footer">
     <div class="container">
         <div class="text-muted">
