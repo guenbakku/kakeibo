@@ -59,14 +59,14 @@
 
 <div class="container">
     <div class="infinite-container">
-        <?php if ($current_num > 0) { ?>
-            <?php for ($i = 0; $i < $current_num; ++$i) { ?>
-                <?php if ($i == 0 || $result[$i]['transaction_date'] != $result[$i - 1]['transaction_date']) { ?>
+        <?php if ($current_num > 0): ?>
+            <?php for ($i = 0; $i < $current_num; ++$i): ?>
+                <?php if ($i == 0 || $result[$i]['transaction_date'] != $result[$i - 1]['transaction_date']): ?>
                     <div class="list-group infinite-item">
                         <div class="list-group-item active">
                             <strong><?= $result[$i]['transaction_date']; ?> (<?= day_of_week($result[$i]['transaction_date']); ?>)</strong>
                         </div>
-                <?php } ?>
+                <?php endif; ?>
                         <!-- Item -->
                         <a class="list-group-item" href="<?= sprintf($url['editTemplate'], $result[$i]['id']); ?>">
                             <div style="padding-right:15px; position:absolute; right:0px">
@@ -80,11 +80,11 @@
                                             <span class="fa <?= $result[$i]['account_icon']; ?>"></span>
                                             <?= $result[$i]['account']; ?>
                                         </span>
-                                        <?php if ($result[$i]['is_temp']) { ?>
+                                        <?php if ($result[$i]['is_temp']): ?>
                                         <span class="label label-default">
                                             Danh nghĩa
                                         </span>
-                                        <?php } ?>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                                 <div class="col-xs-5 text-right">
@@ -100,17 +100,17 @@
                                 </div>
                             </div>
                         </a>
-                <?php if ($i == $current_num - 1 || $result[$i]['transaction_date'] != $result[$i + 1]['transaction_date']) { ?>
+                <?php if ($i == $current_num - 1 || $result[$i]['transaction_date'] != $result[$i + 1]['transaction_date']): ?>
                     </div>
-                <?php } ?>
-            <?php } ?>
-        <?php } else { ?>
+                <?php endif; ?>
+            <?php endfor; ?>
+        <?php else: ?>
             <div class="list-group">
                 <span class="list-group-item"><?= settings('err_not_found'); ?></span>
             </div>
-        <?php } ?>
+        <?php endif; ?>
     </div>
-    <?php if ($url['next_page'] !== null) { ?>
+    <?php if ($url['next_page'] !== null): ?>
     <a class="infinite-more-link sr-only" href="<?= $url['next_page']; ?>">Trang tiếp</a>
-    <?php } ?>
+    <?php endif; ?>
 </div>

@@ -11,12 +11,12 @@ defined('BASEPATH') or exit('No direct script access allowed');
 <p>Filename: <?= $filepath; ?></p>
 <p>Line Number: <?= $line; ?></p>
 
-<?php if (defined('SHOW_DEBUG_BACKTRACE') && SHOW_DEBUG_BACKTRACE === true) { ?>
+<?php if (defined('SHOW_DEBUG_BACKTRACE') && SHOW_DEBUG_BACKTRACE === true): ?>
 
     <p>Backtrace:</p>
-    <?php foreach (debug_backtrace() as $error) { ?>
+    <?php foreach (debug_backtrace() as $error): ?>
 
-        <?php if (isset($error['file']) && strpos($error['file'], realpath(BASEPATH)) !== 0) { ?>
+        <?php if (isset($error['file']) && strpos($error['file'], realpath(BASEPATH)) !== 0): ?>
 
             <p style="margin-left:10px">
             File: <?= $error['file']; ?><br />
@@ -24,10 +24,10 @@ defined('BASEPATH') or exit('No direct script access allowed');
             Function: <?= $error['function']; ?>
             </p>
 
-        <?php } ?>
+        <?php endif; ?>
 
-    <?php } ?>
+    <?php endforeach; ?>
 
-<?php } ?>
+<?php endif; ?>
 
 </div>

@@ -3,7 +3,7 @@
     <?= form_open($url['form'], ['class' => 'form-vertical']); ?>
         <div class="panel panel-default">
             <div class="panel-body">
-                <?php foreach ($categories as $i => $category) { ?>
+                <?php foreach ($categories as $i => $category): ?>
                 <div class="form-group">
                     <?= form_input(
                         [
@@ -56,7 +56,7 @@
                         </div>
                     </div>
                 </div>
-                <?php } ?>
+                <?php endforeach; ?>
 
                 <button type="submit" onClick="submitForm(this)" class="btn btn-primary"><?= settings('label.submit'); ?></button>
             </div>

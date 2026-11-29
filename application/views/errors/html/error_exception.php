@@ -11,22 +11,22 @@ defined('BASEPATH') or exit('No direct script access allowed');
 <p>Filename: <?= $exception->getFile(); ?></p>
 <p>Line Number: <?= $exception->getLine(); ?></p>
 
-<?php if (defined('SHOW_DEBUG_BACKTRACE') && SHOW_DEBUG_BACKTRACE === true) { ?>
+<?php if (defined('SHOW_DEBUG_BACKTRACE') && SHOW_DEBUG_BACKTRACE === true): ?>
 
     <p>Backtrace:</p>
-    <?php foreach ($exception->getTrace() as $error) { ?>
+    <?php foreach ($exception->getTrace() as $error): ?>
 
-        <?php if (isset($error['file']) && strpos($error['file'], realpath(BASEPATH)) !== 0) { ?>
+        <?php if (isset($error['file']) && strpos($error['file'], realpath(BASEPATH)) !== 0): ?>
 
             <p style="margin-left:10px">
             File: <?= $error['file']; ?><br />
             Line: <?= $error['line']; ?><br />
             Function: <?= $error['function']; ?>
             </p>
-        <?php } ?>
+        <?php endif; ?>
 
-    <?php } ?>
+    <?php endforeach; ?>
 
-<?php } ?>
+<?php endif; ?>
 
 </div>

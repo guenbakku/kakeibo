@@ -3,7 +3,7 @@
 
 <div class="container">
     <div class="list-group">
-        <?php foreach ($list as $k => $v) { ?>
+        <?php foreach ($list as $k => $v): ?>
         <a page-scroll="<?= $v['transaction_date']; ?>" class="list-group-item" href="<?= sprintf($url['detailTemplate'], $v['transaction_date']); ?>">
             <div class="row">
                 <div class="pull-right" style="padding-right:15px; position:absolute; right:0px">
@@ -52,7 +52,7 @@
                 </div>
             </div>
         </a>
-        <?php } ?>
+        <?php endforeach; ?>
     </div>
 </div>
 
