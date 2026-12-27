@@ -7,15 +7,11 @@
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.59",
-        "haemanthus/codeigniter3-ide-helper": "^1.0",
         "kint-php/kint": "^5.1"
     },
     "scripts": {
         "post-install-cmd": [
             "@generate-ide-helper"
-        ],
-        "generate-ide-helper": [
-            "@php -r \"if (file_exists('vendor/bin/ide-helper')) { passthru('vendor/bin/ide-helper generate'); }\""
         ],
         "lintfix": [
             "php-cs-fixer --config=.php-cs-fixer.dist.php fix"
