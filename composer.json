@@ -1,6 +1,6 @@
 {
     "require": {
-        "php": "^8.2",
+        "php": "^8.5",
         "pocketarc/codeigniter": "^3.4",
         "robmorgan/phinx": "^0.16.1",
         "vlucas/phpdotenv": "^5.7"
