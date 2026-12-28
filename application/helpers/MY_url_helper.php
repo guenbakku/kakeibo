@@ -19,7 +19,7 @@ if (!function_exists('asset_url')) {
     function asset_url(string $path, array $query = []): string
     {
         $path = ltrim(normalize_url_path($path), '/');
-        $file_path = normalize_url_path(ASSETPATH.$path);
+        $file_path = normalize_file_path(ASSETPATH.$path);
         $modified_time = filemtime($file_path);
 
         $query = http_build_query(array_merge(
@@ -45,7 +45,7 @@ if (!function_exists('template_asset_url')) {
     {
         $CI = &get_instance();
         $path = ltrim(normalize_url_path($path), '/');
-        $file_path = normalize_url_path(
+        $file_path = normalize_file_path(
             ASSETPATH
             .$CI->template->folder
             .$path
