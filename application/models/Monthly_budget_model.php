@@ -17,7 +17,6 @@ class Monthly_budget_model extends App_model
         $results = $this->db->select('category_id')
             ->select('SUM(ABS(amount)) as actual_amount', false)
             ->where('cash_flow', 'outgo')
-            ->where('skip_month_estimated', 0)
             ->where('YEAR(transaction_date)', date('Y'), false)
             ->where('MONTH(transaction_date)', date('n'), false)
             ->group_by('category_id')
