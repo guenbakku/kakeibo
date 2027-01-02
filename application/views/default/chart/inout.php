@@ -97,7 +97,7 @@
                             bodyFont: { family: 'monospace' },
                             callbacks: {
                                 label: function(context) {
-                                    const label = context.dataset.label.padEnd(4);
+                                    const label = context.dataset.label.padEnd(18);
                                     const value = context.raw.toLocaleString().padStart(15);
                                     return ` ${label}${value}`;
                                 }
