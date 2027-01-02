@@ -6,7 +6,7 @@ if (!function_exists('day_of_week')) {
      *
      * @param int|string $date timestamp hoặc string theo format datetime
      *
-     * @return string thứ trong tuần
+     * @return string|null thứ trong tuần hoặc null nếu $date không hợp lệ
      */
     function day_of_week(int|string $date): ?string
     {
