@@ -21,14 +21,6 @@
             const dateFormatType = <?= json_encode($dateFormatType); ?>;
             const primaryColor = '#c8c8c8';
 
-            // Compute the max formatted value length (including "-" for negatives) to align tooltip columns.
-            const maxValueLength = chartData.reduce(function(length, item) {
-                return ['thu', 'chi', 'chenh_lech'].reduce(function(currentLength, key) {
-                    const value = (parseFloat(item[key]) || 0).toLocaleString();
-                    return Math.max(currentLength, value.length);
-                }, length);
-            }, 0);
-
             new Chart(document.querySelector('#chartdiv canvas').getContext('2d'), {
                 data: {
                     labels: chartData.map(function(item) { return item.transaction_date; }),
@@ -106,6 +98,15 @@
                             callbacks: {
                                 label: function(context) {
                                     const label = context.dataset.label.padEnd(18);
+                                    const item = chartData[context.dataIndex];
+                                    const maxValueLength = Math.max(
+                                        0,
+                                        ...['thu', 'chi', 'chenh_lech'].map(function(key) {
+                                            const numericValue = Number.parseFloat(item[key]);
+                                            const safeValue = Number.isNaN(numericValue) ? 0 : numericValue;
+                                            return safeValue.toLocaleString().length;
+                                        })
+                                    );
                                     const value = context.raw.toLocaleString().padStart(maxValueLength);
                                     return ` ${label}${value}`;
                                 }
