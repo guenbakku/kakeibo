@@ -18,7 +18,7 @@ echo $this->template->get_view('search/form');
                     <tr>
                         <td class="text-right"><?= currency($results_sum['thu']); ?></td>
                         <td class="text-right"><?= currency($results_sum['chi']); ?></td>
-                        <td class="text-right"><?= currency($results_sum['tong']); ?></td>
+                        <td class="text-right"><?= currency($results_sum['chenh_lech']); ?></td>
                     </tr>
                 </table>
             </div>

@@ -240,7 +240,7 @@ class Search_model extends App_Model
 
         $db = $this->get_fresh_query();
         $sum_amount = $db->select('
-                SUM(`amount`) AS `tong`,
+                SUM(`amount`) AS `chenh_lech`,
                 SUM(CASE WHEN `t`.`inout_type_id` = 1 THEN `amount` ELSE 0 END) AS `thu`,
                 SUM(CASE WHEN `t`.`inout_type_id` = 2 THEN `amount` ELSE 0 END) AS `chi`')
             ->from("({$subQuery}) t")

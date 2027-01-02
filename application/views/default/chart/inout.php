@@ -27,8 +27,8 @@
                     datasets: [
                         {
                             type: 'line',
-                            label: 'Tổng',
-                            data: chartData.map(function(item) { return parseFloat(item.tong) || 0; }),
+                            label: 'Chênh lệch lũy kế',
+                            data: chartData.map(function(item) { return parseFloat(item.chenh_lech) || 0; }),
                             borderColor: '#F8FAFC',
                             backgroundColor: '#F8FAFC',
                             borderWidth: 3,

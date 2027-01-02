@@ -21,8 +21,8 @@
                 <div class="col-xs-3" style="padding-left:0">
                     <span class="label label-default"><?= $v['transaction_date']; ?></span>
                 </div>
-                <div class="col-xs-6 text-right <?= $v['tong'] >= 0 ? 'text-income' : 'text-outgo'; ?>" style="padding-left:0">
-                    <?= currency($v['tong']); ?>
+                <div class="col-xs-6 text-right <?= $v['chenh_lech'] >= 0 ? 'text-income' : 'text-outgo'; ?>" style="padding-left:0">
+                    <?= currency($v['chenh_lech']); ?>
                 </div>
             </div>
             <div class="row table-summarize-container collapse" aria-expanded="false">
@@ -44,9 +44,9 @@
                             <td class="text-right text-outgo"><?= currency($v['chi']); ?></td>
                         </tr>
                         <tr>
-                            <td class="text-right"><?= currency($v['tong_temp']); ?></td>
-                            <td class="text-right"><?= currency($v['tong'] - $v['tong_temp']); ?></td>
-                            <td class="text-right"><?= currency($v['tong']); ?></td>
+                            <td class="text-right"><?= currency($v['chenh_lech_temp']); ?></td>
+                            <td class="text-right"><?= currency($v['chenh_lech'] - $v['chenh_lech_temp']); ?></td>
+                            <td class="text-right"><?= currency($v['chenh_lech']); ?></td>
                         </tr>
                     </table>
                 </div>

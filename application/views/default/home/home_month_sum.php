@@ -19,9 +19,9 @@
             <td class="text-right"><?= currency(element('chi', $month_sum, 0)); ?></td>
         </tr>
         <tr>
-            <td class="text-right"><?= currency(element('tong_temp', $month_sum, 0)); ?></td>
-            <td class="text-right"><?= currency(element('tong', $month_sum, 0) - element('tong_temp', $month_sum, 0)); ?></td>
-            <td class="text-right"><?= currency(element('tong', $month_sum, 0)); ?></td>
+            <td class="text-right"><?= currency(element('chenh_lech_temp', $month_sum, 0)); ?></td>
+            <td class="text-right"><?= currency(element('chenh_lech', $month_sum, 0) - element('chenh_lech_temp', $month_sum, 0)); ?></td>
+            <td class="text-right"><?= currency(element('chenh_lech', $month_sum, 0)); ?></td>
         </tr>
     </table>
 </div>
