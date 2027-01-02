@@ -31,7 +31,7 @@ class Chart extends MY_Controller
 
         $view_data['title'] = 'Biểu đồ thu chi';
         $view_data['list'] = $this->timeline_model->summary_inout_types_auto($extractedDate['y'], $extractedDate['m']);
-        $view_data['list'] = $this->timeline_model->calc_cumulative($view_data['list'], ['tong']);
+        $view_data['list'] = $this->timeline_model->calc_cumulative($view_data['list'], ['chenh_lech']);
         $view_data['year'] = $extractedDate['y'] ?? '';
         $view_data['month'] = $extractedDate['m'] ?? '';
         $view_data['select'] = [

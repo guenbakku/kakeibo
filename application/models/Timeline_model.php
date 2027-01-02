@@ -94,8 +94,8 @@ class Timeline_model extends Inout_Model
                             chi,
                             thu_temp,
                             chi_temp,
-                            (`thu` + `chi`) AS `tong`,
-                            (`thu_temp` + `chi_temp`) AS `tong_temp`')
+                            (`thu` + `chi`) AS `chenh_lech`,
+                            (`thu_temp` + `chi_temp`) AS `chenh_lech_temp`')
             ->from("({$subQuery}) t")
             ->order_by('transaction_date ASC')
             ->get()->result_array()
@@ -328,10 +328,10 @@ class Timeline_model extends Inout_Model
     private function combine_list(array $full_list_keys = [], array $db_list = [])
     {
         $empty_item = [
-            'tong' => '0',
+            'chenh_lech' => '0',
             'thu' => '0',
             'chi' => '0',
-            'tong_temp' => '0',
+            'chenh_lech_temp' => '0',
             'thu_temp' => '0',
             'chi_temp' => '0',
             'transaction_date' => null,
