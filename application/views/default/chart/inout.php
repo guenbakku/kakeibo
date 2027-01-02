@@ -21,13 +21,21 @@
             const dateFormatType = <?= json_encode($dateFormatType); ?>;
             const primaryColor = '#c8c8c8';
 
-            // Compute the max formatted value length (including "-" for negatives) to align tooltip columns.
-            const maxValueLength = chartData.reduce(function(length, item) {
-                return ['thu', 'chi', 'chenh_lech'].reduce(function(currentLength, key) {
-                    const value = (parseFloat(item[key]) || 0).toLocaleString();
-                    return Math.max(currentLength, value.length);
-                }, length);
-            }, 0);
+            // Store the maximum formatted string length across income, expense, and balance per date label.
+            const maxValueLengths = Object.fromEntries(
+                chartData.map((item) => {
+                    const maxLength = Math.max(
+                        0,
+                        ...['thu', 'chi', 'chenh_lech'].map((key) => {
+                            const numericValue = Number.parseFloat(item[key]);
+                            const safeValue = Number.isNaN(numericValue) ? 0 : numericValue;
+                            return safeValue.toLocaleString().length;
+                        })
+                    );
+
+                    return [item.transaction_date, maxLength];
+                })
+            );
 
             new Chart(document.querySelector('#chartdiv canvas').getContext('2d'), {
                 data: {
@@ -105,9 +113,10 @@
                             bodyFont: { family: 'monospace' },
                             callbacks: {
                                 label: function(context) {
-                                    const label = context.dataset.label.padEnd(18);
-                                    const value = context.raw.toLocaleString().padStart(maxValueLength);
-                                    return ` ${label}${value}`;
+                                    const tooltipLabel = context.dataset.label.padEnd(18);
+                                    const chartLabel = context.chart.data.labels[context.dataIndex];
+                                    const value = context.raw.toLocaleString().padStart(maxValueLengths[chartLabel] || 0);
+                                    return ` ${tooltipLabel}${value}`;
                                 }
                             }
                         }
