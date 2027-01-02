@@ -21,7 +21,7 @@
             const dateFormatType = <?= json_encode($dateFormatType); ?>;
             const primaryColor = '#c8c8c8';
 
-            // Store the maximum formatted string length across income, expense, and balance per date label.
+            // Store the maximum formatted string length across income, outgo, and balance per date label.
             const maxValueLengths = Object.fromEntries(
                 chartData.map((item) => {
                     const maxLength = Math.max(
