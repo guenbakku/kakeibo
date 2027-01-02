@@ -10,9 +10,6 @@
         "kint-php/kint": "^5.1"
     },
     "scripts": {
-        "post-install-cmd": [
-            "@generate-ide-helper"
-        ],
         "lintfix": [
             "php-cs-fixer --config=.php-cs-fixer.dist.php fix"
         ]
