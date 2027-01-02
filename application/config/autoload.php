@@ -127,7 +127,6 @@ $autoload['language'] = [];
 */
 $autoload['model'] = [
     'app_model',
-    'setting_model',
     'auth_model',
     'inout_model',
     'timeline_model',
