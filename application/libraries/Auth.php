@@ -88,7 +88,7 @@ class Auth
      */
     public function config(array $settings)
     {
-        $this->settings = array_update($this->settings, $settings);
+        $this->settings = array_merge($this->settings, $settings);
 
         return $this;
     }
@@ -99,7 +99,7 @@ class Auth
      */
     public function auth_info(array $auth_info)
     {
-        $this->auth_info = array_update($this->auth_info, $auth_info);
+        $this->auth_info = array_merge($this->auth_info, $auth_info);
 
         return $this;
     }
@@ -432,7 +432,7 @@ class Auth
             'username' => null,
             'fullname' => null,
         ];
-        $data = array_update($data, $this->user);
+        $data = array_merge($data, $this->user);
         $session_name = $this->settings['session_name'];
         $this->CI->session->set_userdata($session_name, $data);
     }

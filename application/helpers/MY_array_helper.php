@@ -1,28 +1,5 @@
 <?php
 
-if (!function_exists('array_update')) {
-    /**
-     * Update key của array_1 bằng key của array_2.
-     * Chỉ update những key có mặt ở cả array_1 và array_2.
-     * Những key có ở array_1 nhưng không có ở array_2 sẽ được giữ nguyên giá trị.
-     *
-     * @param array $array1 array gốc
-     * @param array $array2 array chứa nội dung muốn thay đổi cho array_1
-     *
-     * @return array array_1 đã được update
-     */
-    function array_update(array $array1, array $array2): array
-    {
-        foreach ($array1 as $key => $val) {
-            if (isset($array2[$key])) {
-                $array1[$key] = $array2[$key];
-            }
-        }
-
-        return $array1;
-    }
-}
-
 if (!function_exists('array_to_list')) {
     /**
      * Chuyển 1 associate array (key-value) thành 1 number-index array (list).
@@ -122,6 +99,3 @@ if (!function_exists('array_get')) {
         return $array;
     }
 }
-
-// End of file MY_date_helper.php
-// Location: ./application/helpers/MY_date_helper.php
