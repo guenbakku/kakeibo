@@ -26,7 +26,7 @@ class App_model extends CI_Model
      */
     public function config(array $settings)
     {
-        $this->settings = array_update($this->settings, $settings);
+        $this->settings = array_merge($this->settings, $settings);
 
         return $this;
     }
