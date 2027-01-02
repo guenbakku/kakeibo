@@ -99,6 +99,3 @@ if (!function_exists('array_get')) {
         return $array;
     }
 }
-
-// End of file MY_date_helper.php
-// Location: ./application/helpers/MY_date_helper.php
